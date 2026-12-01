@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Lumière | Estética Avançada</title>
+    <!-- Fontes modernas do Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset e Variáveis de Cores */
+        :root {
+            --bg-color: #FAF8F5;
+            --text-dark: #2C2724;
+            --text-muted: #6E655F;
+            --accent: #B88A68;
+            --accent-hover: #9E7252;
+            --whatsapp: #25D366;
+            --whatsapp-hover: #1EBE5D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navegação Minimalista */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 24px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .header-cta {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .header-cta:hover {
+            color: var(--accent);
+        }
+
+        /* Primeira Dobra (Hero Section) */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            padding: 100px 6% 40px;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 580px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #EFECE6;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h1 span {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        /* Botão Principal de Agendamento */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--accent);
+            color: #FFF;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 18px 34px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(184, 138, 104, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(184, 138, 104, 0.4);
+        }
+
+        .trust-text {
+            display: block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Imagem da Direita */
+        .hero-image-wrapper {
+            position: relative;
+            height: 80vh;
+            max-height: 680px;
+            border-radius: 200px 200px 20px 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(44, 39, 36, 0.08);
+            opacity: 0;
+            animation: fadeIn 1s ease 0.3s forwards;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Botão Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background-color: var(--whatsapp);
+            color: #FFF;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            z-index: 100;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: var(--whatsapp-hover);
+            transform: scale(1.08);
+            animation: none;
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* Animações */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Responsividade (Celular e Tablet) */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 110px;
+            }
+            .hero-content {
+                margin: 0 auto;
+            }
+            .hero-image-wrapper {
+                height: 420px;
+                border-radius: 140px 140px 16px 16px;
+            }
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 56px;
+                height: 56px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">LUMIÈRE</a>
+        <a href="#" class="header-cta js-agendar">Agendar Avaliação</a>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+            <span class="badge">Estética Facial & Corporal</span>
+            <h1>Realce sua beleza natural com <span>leveza e precisão.</span></h1>
+            <p>Protocolos exclusivos e personalizados para rejuvenescimento, harmonização e cuidados com a pele em um ambiente acolhedor.</p>
+            
+            <button class="btn-primary js-agendar">
+                Agendar Minha Avaliação
+            </button>
+            <span class="trust-text">✓ Atendimento personalizado • Avaliação sem compromisso</span>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <!-- Imagem ilustrativa de alta qualidade (Unsplash) -->
+            <img src="https://unsplash.com" alt="Tratamento facial em clínica de estética">
+        </div>
+    </main>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="#" class="whatsapp-float js-agendar" aria-label="Falar no WhatsApp" title="Agendar pelo WhatsApp">
+        <svg viewBox="0 0 32 32">
+            <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.1 28.8l6.58-1.726a12.74 12.74 0 0 0 6.324 1.676h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.386h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.018 1.054 1.072-3.918-.252-.402a10.576 10.576 0 0 1-1.624-5.61c0-5.854 4.764-10.618 10.622-10.618 2.836 0 5.502 1.106 7.506 3.112a10.55 10.55 0 0 1 3.108 7.51c0 5.856-4.764 10.618-10.618 10.618zm5.826-7.952c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.028-.56-.08-.16-.718-1.732-.984-2.372-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.888-.772 2.154-1.518.266-.744.266-1.382.186-1.516-.08-.134-.292-.214-.612-.374z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Configuração centralizada do WhatsApp
+        const CONFIG = {
+            telefone: "5511999999999", // Coloque DDD + Número (apenas dígitos)
+            mensagem: "Olá! Gostaria de agendar uma avaliação na clínica."
+        };
+
+        // Aplica o link dinâmico em todos os botões de agendamento
+        document.querySelectorAll('.js-agendar').forEach(botao => {
+            botao.addEventListener('click', (evento) => {
+                evento.preventDefault();
+                const textoCodificado = encodeURIComponent(CONFIG.mensagem);
+                const urlWhatsApp = `https://wa.me{CONFIG.telefone}?text=${textoCodificado}`;
+                window.open(urlWhatsApp, '_blank');
+            });
+        });
+    </script>
+
+</body>
+</html>
